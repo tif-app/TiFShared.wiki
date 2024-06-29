@@ -1,6 +1,6 @@
 This document describes the general approach to building features for the frontend of our app. This will be a comprehensive overview of layering, navigation, modularization, and testing.
 
-Much of the processes documented here are flexible, and don’t necessarily need to be followed to the letter. In general, we feel it’s better for formal processes to be discovered over enforcing them without enough context.
+Much of the processes documented here are flexible, and don’t necessarily need to be followed to the letter. In general, we feel formal processes should be discovered over enforcing them without enough context.
 
 ## Layering
 Layering is a common way to abstract functionality, and draw boundaries between specific responsibilities of the app. An average feature has 3 of layers in our app, but more complex or simple features could have more or less layers respectively.
@@ -153,7 +153,7 @@ This way, we can write tests for a feature hook without worrying about changes t
 Not every feature can be written with a single hook that contains all the state for the view. Often, this is not optimal for performance as it’s more likely that more components will be re-rendered if the state is higher up in the component tree. If needed, feel free to break up a large stateful hook into multiple smaller hooks, and use jotai or another external state-sharing mechanism (like `useSyncExternalStore`) if necessary.
 
 #### Projecting a Data Source’s State 
-Often times, the UI state will be directly tied to a data source that resides in the data layer. In these cases, we like to wrap the data source in a class or interface, and use `useSyncExternalStore` to hook it into react. Here’s an example:
+Often times, the UI state will be directly tied to a data source that resides in the data layer. In these cases, the data layer provides a class or interface to subscribe to the data source. We then use `useSyncExternalStore` to hook it into react and the view logic layer. Here’s an example:
 ```tsx
 // Projecting an External Data Source's State to React in the View Logic Layer
 
@@ -374,7 +374,7 @@ export const awsLocationSearch = async (
   })
 }
 ```
-In this case, we are using AWS to provide location search functionality. The location type we use throughout the app is largely different than what AWS provides. Depending on AWS directly would cause confusion since the rest of the app expects `NamedLocation` and not AWS’  `Place`. This also gives us the ability to easily adapt if AWS changed their interface, or if we needed to switch to another provider.
+In this case, we are using AWS to provide location search functionality. The location type we use throughout the app is largely different than what AWS provides. Depending on AWS directly would cause confusion since the rest of the app expects `NamedLocation` and not AWS’  `Place`. This also allows us to easily adapt if AWS changed their interface, or if we needed to switch to another provider.
 
 In essence, similar to how the view layer bends to the will of the view logic layer, 3rd parties should bend to the will of our data layer.
 
@@ -435,7 +435,7 @@ Before, most of the code in `awsLocationSearch` was related to converting the AW
 
 With this new design, I can focus the unit testing efforts on converting `Place` to `NamedLocation`, and not worrying about if AWS was called correctly. An interaction with AWS behavior is better suited for an integration test in this case, as the `awsLocationSearch` function is too trivial to unit test thanks to it being a tiny imperative shell. As another side-effect of all of this, `namedLocationsFromAWSSearch` is a generic function that can be reused thanks to its functional core.
 
-**Functional Core, Imperative Shell is an area that we need to improve collectively on the frontend codebase.**
+**Functional Core, Imperative Shell is an area we need to collectively improve on the frontend codebase.**
 
 ## Navigation
 TODO
