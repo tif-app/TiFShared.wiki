@@ -1,1 +1,1 @@
-This wiki serves as a central place for documentation of specific features, issues, and practices that we use.
+This wiki serves as a central place for documentation of specific features, issues, and practices that we use. See the "Pages" sidebar to find specific documents.
