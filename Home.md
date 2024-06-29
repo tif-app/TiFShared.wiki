@@ -1,1 +1,1 @@
-Welcome to the TiFShared wiki!
+This wiki serves as a central place for documentation of specific features, issues, and practices that we use.
