@@ -116,6 +116,19 @@ This hook controls all the state that the view will need, and it even hides impl
 
 Another pattern that is visible is to only return functions when the current state makes it valid to call them. Notice how the `signOutStarted` function is undefined when the user is in the process of signing out. Effectively, the prevents the user from spamming sign-outs from starting since by the rules of typescript, it’s impossible to do so when the sign-out is in progress.
 
+#### Hook Method Names
+Try to name the method names returned by your hook after direct actions in the UI. Though if possible try to omit the name of the UI element as there may be multiple or different UI elements to invoke the action such as accessibility inputs. This makes it clear to see what methods the view layer should call for button presses, accessibility commands, etc.
+
+Good method names:
+`signOutStarted`
+`feedbackSubmitted`
+`joinInitiated`
+`dismissed`
+
+Ok method names:
+`joinButtonTapped`
+`leaveButtonTapped`
+
 #### Alerts
 It’s very common to need to present alerts when some action (usually an error) occurs. Since we usually want to verify the specific content of a presented alert when testing, we usually define a constant object containing all the possible alerts for a feature. That may look something like this:
 ```ts
