@@ -105,7 +105,7 @@ Node.js v18.19.0
 #### Fix
 Ran `brew update` followed by `brew install watchman`.
 
-### EMFILE errno when running dev server (macOS Sequoia Beta 2) [Resurged on 7/6/24]
+### EMFILE errno when running dev server (macOS Sequoia Beta 2) [Resurged on 7/5/24]
 A few seconds after running `npm run sb_start` the dev server crashes with an `EMFILE` (too many open files) errno. Logs:
 ```
 node:events:495
