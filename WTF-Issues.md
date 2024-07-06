@@ -129,9 +129,9 @@ Node.js v18.19.0
 #### Attempted Fixes
 1. Restarted Computer.
 2. Installed watchman (this causes the error where no node modules can be resolved).
-2. Deleted the whole codebase (it still had "too many files" open).
+3. Deleted the whole codebase (it still had "too many files" open).
 #### Fix
-???
+Upgrade Expo to v51!
 
 ## EAS Build Issues
 The following issues relate to attempting to build the app using expo’s EAS build service. The issues here should specify whether they refer to local or remote EAS builds.
