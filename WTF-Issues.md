@@ -20,6 +20,16 @@ If you happen to (by a miracle) to resolve an issue on the first resolution atte
 ## NPM Issues
 The following issues relate to any problems with node package conflicts, or any other reasons for why an `npm install` may fail.
 
+### GitHub CI installing outdated version of TiFShared [8/10/24]
+When working on the backend repo which depends on a specific version of TiFShared, updating that version of TiFShared directly may not propagate changes to the repo immediately in CI.
+ex. I work on repo A which depends on TiFShared version X
+If I update TiFShared version X, the github CI for repo A will still run CI jobs as if version X was not updated.
+
+#### Fix
+I uninstalled TiFShared from the repo, pushed to CI, and then reinstalled and pushed again to CI to force it to get the newer version.
+```
+If you happen to (by a miracle) to resolve an issue on the first resolution attempt, then the attempted fixes section can be omitted.
+
 ## Node Module Resolution Issues
 The following issues relate to any node module resolution errors that happen at runtime. This can be part of either running unit tests, or running the app.
 
