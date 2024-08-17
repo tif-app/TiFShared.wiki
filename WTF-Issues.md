@@ -27,8 +27,6 @@ If I update TiFShared version X, the github CI for repo A will still run CI jobs
 
 #### Fix
 I uninstalled TiFShared from the repo, pushed to CI, and then reinstalled and pushed again to CI to force it to get the newer version.
-```
-If you happen to (by a miracle) to resolve an issue on the first resolution attempt, then the attempted fixes section can be omitted.
 
 ## Node Module Resolution Issues
 The following issues relate to any node module resolution errors that happen at runtime. This can be part of either running unit tests, or running the app.
