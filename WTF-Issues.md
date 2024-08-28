@@ -20,6 +20,12 @@ If you happen to (by a miracle) to resolve an issue on the first resolution atte
 ## NPM Issues
 The following issues relate to any problems with node package conflicts, or any other reasons for why an `npm install` may fail.
 
+### GitHub CI not recognizing package.json changes [8/28/24]
+When updating package.jsons, changes may not propagate immediately in CI.
+
+#### Fix
+Uninstall packages from the repo + remove package-lock.json, push to CI, and then reinstall packages, regenerate package-lock.json and push again to CI to force it to update.
+
 ### GitHub CI installing outdated version of TiFShared [8/10/24]
 When working on the backend repo which depends on a specific version of TiFShared, updating that version of TiFShared directly may not propagate changes to the repo immediately in CI.
 ex. I work on repo A which depends on TiFShared version X
