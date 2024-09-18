@@ -72,6 +72,8 @@ Error message when attempting to build android project:
 A problem occurred evaluating root project 'android'.
 > Plugin with id 'com.android.library' not found.
 
+* Occurs on event-settings-wheel-duration-picker, not the main android/ project
+
 #### Attempted Fixes
 1. Upgrade gradle to 8.5 and then try re-syncing
 2. Remove outdated Android Studio version
@@ -80,6 +82,7 @@ A problem occurred evaluating root project 'android'.
 5. Insert the proper gradle files into gradle/wrapper
 6. Delete old versions of gradle from the gradle/ folder
 7. Invalidate caches again
+8. Copy contents from 
 
 ## Xcode Build Issues
 ***All issues here only relate to macOS***
