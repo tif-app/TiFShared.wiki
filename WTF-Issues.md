@@ -65,6 +65,16 @@ The general fix seems to involve uninstalling watchman (right after installing i
 ## Android Studio Build Issues
 The following issues relate to compiling, building, and running the `android` project using Android Studio.
 
+### GitHub CI not recognizing package.json changes [9/17/24] (Windows 10, Android Studio 2024.1.2)
+Error message when attempting to build android project:
+* Build file 'C:\Users\seani\FitnessProject\modules\event-settings-wheel-duration-picker\android\build.gradle' line: 1
+
+A problem occurred evaluating root project 'android'.
+> Plugin with id 'com.android.library' not found.
+
+#### Attempted Fixes
+1. Upgrade gradle to 8.5 and then try re-syncing
+
 ## Xcode Build Issues
 ***All issues here only relate to macOS***
 The following issues relate to compiling, building, and running the `ios` project using Xcode.
