@@ -75,6 +75,7 @@ A problem occurred evaluating root project 'android'.
 #### Attempted Fixes
 1. Upgrade gradle to 8.5 and then try re-syncing
 2. Remove outdated Android Studio version
+3. Install Android API, SDK Platform Tools and SDK Build Tools
 
 ## Xcode Build Issues
 ***All issues here only relate to macOS***
