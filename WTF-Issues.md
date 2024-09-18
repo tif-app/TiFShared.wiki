@@ -122,6 +122,7 @@ Possible solution:
 
 #### Attempted Fixes
 1. Build main android project
+2. Open module folders from the android project folder
 
 ## Xcode Build Issues
 ***All issues here only relate to macOS***
