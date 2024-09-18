@@ -85,7 +85,7 @@ A problem occurred evaluating root project 'android'.
 8. Copy contents from main android/gradle in root folder to the module
 9. https://stackoverflow.com/questions/18153739/android-studio-plugin-with-id-android-library-not-found
 10. Try gradle version 8.6.0
-11. Use this at the top of the build.gradle for the module
+*11*. Use this at the top of the build.gradle for the module
 
 ```
 buildscript {
@@ -104,6 +104,24 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 ...
 ```
+
+### Could not find :expo-core-modules. [9/17/24] (Windows 10, Android Studio 2024.1.2)
+```
+A problem occurred configuring root project 'android'.
+> Could not resolve all files for configuration ':classpath'.
+   > Could not find expo.modules:expo-modules-gradle-plugin:1.0.4.
+     Searched in the following locations:
+       - https://dl.google.com/dl/android/maven2/expo/modules/expo-modules-gradle-plugin/1.0.4/expo-modules-gradle-plugin-1.0.4.pom
+       - https://repo.maven.apache.org/maven2/expo/modules/expo-modules-gradle-plugin/1.0.4/expo-modules-gradle-plugin-1.0.4.pom
+     Required by:
+         project :
+
+Possible solution:
+ - Declare repository providing the artifact, see the documentation at https://docs.gradle.org/current/userguide/declaring_repositories.html
+```
+
+#### Attempted Fixes
+1. Build main android project
 
 ## Xcode Build Issues
 ***All issues here only relate to macOS***
