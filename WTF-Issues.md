@@ -85,6 +85,25 @@ A problem occurred evaluating root project 'android'.
 8. Copy contents from main android/gradle in root folder to the module
 9. https://stackoverflow.com/questions/18153739/android-studio-plugin-with-id-android-library-not-found
 10. Try gradle version 8.6.0
+11. Use this at the top of the build.gradle for the module
+
+```
+buildscript {
+  repositories {
+    google()
+    mavenCentral()
+  }
+  dependencies {
+    classpath 'com.android.tools.build:gradle:8.0.0'
+    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.10"
+  }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-kapt'
+...
+```
 
 ## Xcode Build Issues
 ***All issues here only relate to macOS***
