@@ -93,7 +93,7 @@ SentryCrashMonitor_CPPException:60 No type named 'terminate_handler' in namespac
 #### Attempted Fixes
 1. Upgrade `@sentry/react-native` to version 5.24.1
 #### Fix
-???
+Upgrade `@sentry/react-native` to version 5.32.0, ad upgrade `react-native` to version 0.51. Note that this fix came after the final release of Xcode 16 on 9/17/2024.
 
 ## Expo Dev Server Issues
 The following issues are related to running and debugging the app with expo’s dev server. All issues are in the context of the expo bare workflow (ie. We control the native Xcode and Android Studio projects, not expo). The dev server is ran with the `--dev-client` flag.
