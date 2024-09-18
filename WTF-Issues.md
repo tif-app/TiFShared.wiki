@@ -82,7 +82,8 @@ A problem occurred evaluating root project 'android'.
 5. Insert the proper gradle files into gradle/wrapper
 6. Delete old versions of gradle from the gradle/ folder
 7. Invalidate caches again
-8. Copy contents from 
+8. Copy contents from main android/gradle in root folder to the module
+9. https://stackoverflow.com/questions/18153739/android-studio-plugin-with-id-android-library-not-found
 
 ## Xcode Build Issues
 ***All issues here only relate to macOS***
