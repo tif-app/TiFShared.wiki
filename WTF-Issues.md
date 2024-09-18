@@ -65,7 +65,7 @@ The general fix seems to involve uninstalling watchman (right after installing i
 ## Android Studio Build Issues
 The following issues relate to compiling, building, and running the `android` project using Android Studio.
 
-### GitHub CI not recognizing package.json changes [9/17/24] (Windows 10, Android Studio 2024.1.2)
+### A problem occurred evaluating root project 'android'. [9/17/24] (Windows 10, Android Studio 2024.1.2)
 Error message when attempting to build android project:
 * Build file 'C:\Users\seani\FitnessProject\modules\event-settings-wheel-duration-picker\android\build.gradle' line: 1
 
