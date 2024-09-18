@@ -78,6 +78,7 @@ A problem occurred evaluating root project 'android'.
 3. Install Android API, SDK Platform Tools and SDK Build Tools
 4. Invalidate Caches and restart Android Studio
 5. Insert the proper gradle files into gradle/wrapper
+6. Delete old versions of gradle from the gradle/ folder
 
 ## Xcode Build Issues
 ***All issues here only relate to macOS***
