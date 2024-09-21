@@ -123,6 +123,7 @@ Possible solution:
 #### Attempted Fixes
 1. Build main android project
 2. Open module folders from the android project folder
+*3.* Open the root android project in android studio and modify the other android modules through that. Do not try editing the individual android modules in isolation.
 
 ## Xcode Build Issues
 ***All issues here only relate to macOS***
