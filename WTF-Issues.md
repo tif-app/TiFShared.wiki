@@ -85,7 +85,7 @@ A problem occurred evaluating root project 'android'.
 8. Copy contents from main android/gradle in root folder to the module
 9. https://stackoverflow.com/questions/18153739/android-studio-plugin-with-id-android-library-not-found
 10. Try gradle version 8.6.0
-*11*. Use this at the top of the build.gradle for the module
+11. Use this at the top of the build.gradle for the module
 
 ```
 buildscript {
@@ -104,6 +104,8 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 ...
 ```
+
+12. See solution below
 
 ### Could not find :expo-core-modules. [9/17/24] (Windows 10, Android Studio 2024.1.2)
 ```
