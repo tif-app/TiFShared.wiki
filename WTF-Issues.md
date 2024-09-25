@@ -244,3 +244,35 @@ The following issues relate to attempting to build the app using expo’s EAS bu
 
 ## CI/Github Actions Issues
 The following issues relate to CI problems and general GitHub actions issues.
+
+## Known Causes of Issues
+This section outlines actions that are known to cause issues in other categories, so that you know what _not_ to do.
+
+### EMFILE errno when running dev server
+A few seconds after running `npm run sb_start` the dev server crashes with an `EMFILE` (too many open files) errno. Logs:
+```
+node:events:495
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: EMFILE: too many open files, watch
+    at FSEvent.FSWatcher._handle.onchange (node:internal/fs/watchers:207:21)
+Emitted 'error' event on NodeWatcher instance at:
+    at FSWatcher._checkedEmitError (/Users/matthewhayes/Developer/side_projects/Fit2/node_modules/metro-file-map/src/watchers/NodeWatcher.js:82:12)
+    at FSWatcher.emit (node:events:517:28)
+    at FSEvent.FSWatcher._handle.onchange (node:internal/fs/watchers:213:12) {
+  errno: -24,
+  syscall: 'watch',
+  code: 'EMFILE',
+  filename: null
+}
+
+Node.js v18.19.0
+```
+Reproduction Steps:
+1. `npm i` on 1 branch.
+2. Switch to another branch with a different `package.json`, and do not `npm i`.
+3. Run the expo dev server.
+4. The app will crash on your device due to unresolved imports.
+5. Close the dev server and run `npm i` to install the missing dependencies.
+6. Rerun the dev server, and this time it will crash with the above stack trace.
