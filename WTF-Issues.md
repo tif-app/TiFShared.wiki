@@ -210,6 +210,35 @@ Node.js v18.19.0
 #### Fix
 Upgrade Expo to v51!
 
+### EMFILE errno when running dev server (macOS 15.1 Beta 4) [Resurged on 9/24/24 (3rd time)]
+A few seconds after running `npm run sb_start` the dev server crashes with an `EMFILE` (too many open files) errno. Logs:
+```
+node:events:495
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: EMFILE: too many open files, watch
+    at FSEvent.FSWatcher._handle.onchange (node:internal/fs/watchers:207:21)
+Emitted 'error' event on NodeWatcher instance at:
+    at FSWatcher._checkedEmitError (/Users/matthewhayes/Developer/side_projects/Fit2/node_modules/metro-file-map/src/watchers/NodeWatcher.js:82:12)
+    at FSWatcher.emit (node:events:517:28)
+    at FSEvent.FSWatcher._handle.onchange (node:internal/fs/watchers:213:12) {
+  errno: -24,
+  syscall: 'watch',
+  code: 'EMFILE',
+  filename: null
+}
+
+Node.js v18.19.0
+```
+#### Attempted Fixes
+1. Restarted Computer.
+2. Installed watchman (this causes the error where no node modules can be resolved).
+3. Reclone repo.
+4. Added this `{ resolver: { blacklistRE: exclusionList([/node_modules\/.*/, /android\/.*/, /ios\/.*/]), }, }` to the exported object in `metro.config.js`.
+#### Fix
+Deleted `node_modules` using `rm -drf node_modules` and then ran `npm install`.
+
 ## EAS Build Issues
 The following issues relate to attempting to build the app using expo’s EAS build service. The issues here should specify whether they refer to local or remote EAS builds.
 
