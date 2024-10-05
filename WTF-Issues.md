@@ -246,5 +246,10 @@ The following issues relate to attempting to build the app using expo’s EAS bu
 ## CI/Github Actions Issues
 The following issues relate to CI problems and general GitHub actions issues.
 
+## Typescript Issues
+
+### TiFShared types being inferred as 'any' or 'unknown'
+#### Fix: Ensure TiFShared is linked using npm (see TiFShared README)
+
 ## Known Causes of Issues
 This section outlines actions that are known to cause issues in other categories, so that you know what _not_ to do.
