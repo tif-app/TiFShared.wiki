@@ -30,6 +30,28 @@ Uninstall packages from the repo and remove package-lock.json, then push to CI, 
 In CI packages would take over 5 minutes to install, timing out the system.
 Deleting and regenerating package.lock helped
 
+### GitHub CI not installing certain package dependencies [10/23/24]
+In CI, sometimes I'd see errors like this in tests
+```
+FAIL location-search-boundary/LocationSearch.test.tsx
+  ● Test suite failed to run
+    Cannot find module 'expo-modules-core/build/Refs' from 'node_modules/jest-expo/src/preset/setup.js'
+      at Resolver._throwModNotFoundError (node_modules/jest/node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (node_modules/jest-expo/src/preset/setup.js:186:6)
+FAIL settings-boundary/BlockList.test.tsx
+  ● Test suite failed to run
+    Cannot find module 'expo-modules-core/build/Refs' from 'node_modules/jest-expo/src/preset/setup.js'
+      at Resolver._throwModNotFoundError (node_modules/jest/node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (node_modules/jest-expo/src/preset/setup.js:186:6)
+FAIL event-details-boundary/Details.test.tsx
+  ● Test suite failed to run
+    Cannot find module 'expo-modules-core/build/Refs' from 'node_modules/jest-expo/src/preset/setup.js'
+      at Resolver._throwModNotFoundError (node_modules/jest/node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (node_modules/jest-expo/src/preset/setup.js:186:6)
+```
+"expo-modules-core" is a dependency of expo but it wasn't being recognized. 
+Deleting and regenerating package.lock and node_modules helped
+
 ### GitHub CI installing outdated version of TiFShared [8/10/24]
 When working on the backend repo which depends on a specific version of TiFShared, updating that version of TiFShared directly may not propagate changes to the repo immediately in CI.
 ex. I work on repo A which depends on TiFShared version X
