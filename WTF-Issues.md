@@ -26,6 +26,10 @@ When updating package.jsons, changes may not propagate immediately in CI.
 #### Fix
 Uninstall packages from the repo and remove package-lock.json, then push to CI, and then reinstall packages, regenerate package-lock.json and push again to CI to force it to update.
 
+### GitHub CI hanging when installing dependencies [10/23/24]
+In CI packages would take over 5 minutes to install, timing out the system.
+Deleting and regenerating package.lock helped
+
 ### GitHub CI installing outdated version of TiFShared [8/10/24]
 When working on the backend repo which depends on a specific version of TiFShared, updating that version of TiFShared directly may not propagate changes to the repo immediately in CI.
 ex. I work on repo A which depends on TiFShared version X
